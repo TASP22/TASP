@@ -4,6 +4,15 @@ hi:{home:'होम',about:'परिचय',writings:'लेख',poetry:'कव
 fr:{home:'Accueil',about:'À propos',writings:'Écrits',poetry:'Poésie',language:'Langue',heroNote:'EN CHACUN / SANS TOI',enter:'Découvrir TASP',aboutKicker:'L’IDÉE DERRIÈRE TASP',introTitle:'Une exploration de<br><em>la condition humaine.</em>',introText:'Un laboratoire intellectuel personnel pour explorer notre manière de penser, de ressentir, de croire et de donner du sens. Ici, une observation devient une question. Une question devient une investigation. Et cette investigation devient une réflexion à examiner ensemble.',introSecondary:'Pour les curieux, les contemplatifs et tous ceux qui retrouvent une part d’eux-mêmes dans leurs lectures.',aboutMore:'En savoir plus sur TASP',observe:'Observer',question:'Questionner',investigate:'Explorer',understand:'Comprendre',subjectsKicker:'SUIVEZ VOTRE CURIOSITÉ',subjectsTitle:'Par où souhaitez-vous commencer ?',human:'Expérience humaine',psychology:'Psychologie',philosophy:'Philosophie',spirituality:'Spiritualité',writingsKicker:'DES IDÉES À HABITER',selectedWritings:'Les écrits.',allWritings:'Tous les écrits',threadsKicker:'UNE OBSERVATION QUI SE DÉPLOIE',threadsTitle:'D’un instant à une question.',threadsText:'Deux réflexions suivies, chacune passant par Observer, Questionner et Développer.',poetryKicker:'UNE AUTRE FAÇON DE SAVOIR',poetryTitle:'Certaines choses<br>prennent forme en <em>poésie.</em>',poetryText:'Un espace plus calme pour ce que l’on ressent avant de le comprendre.',visitPoetry:'Découvrir le recueil',poemQuote:'Certains chapitres sont bruyants.<br>D’autres sont silencieux.<br>Le silence n’est pas une perte—<br><em>c’est une transformation.</em>',poemCredit:'EXTRAIT DE « UNE PHASE, PAS UNE FIN »',footerLine:'Observer avec attention. Questionner avec honnêteté.<br>Comprendre avant de conclure.',notion:'Explorer sur Notion',backTop:'Retour en haut ↑',read:'Lire l’essai',readThread:'Suivre la réflexion',thread:'Réflexion',stages:'OBSERVER · QUESTIONNER · DÉVELOPPER',minutes:'min de lecture',close:'Fermer la lecture',sourceNote:'Texte original en anglais. La traduction intégrale de ce texte est en préparation.',originalPoem:'Poème original en hindi / ourdou romanisé.',poemRead:'Lire le poème'},
 es:{home:'Inicio',about:'Acerca de',writings:'Escritos',poetry:'Poesía',language:'Idioma',heroNote:'DENTRO DE TODOS / SIN TI',enter:'Descubrir TASP',aboutKicker:'LA IDEA DETRÁS DE TASP',introTitle:'Una exploración de<br><em>lo que significa ser humano.</em>',introText:'Un laboratorio intelectual personal para explorar cómo pensamos, sentimos, creemos y construimos sentido. Aquí, una observación se convierte en pregunta. Una pregunta, en investigación. Y esa investigación, en una reflexión que podemos examinar juntos.',introSecondary:'Para las personas curiosas, las reflexivas y quienes encuentran algo de sí mismas en lo que leen.',aboutMore:'Conocer mejor TASP',observe:'Observar',question:'Cuestionar',investigate:'Investigar',understand:'Comprender',subjectsKicker:'SIGUE TU CURIOSIDAD',subjectsTitle:'¿Por dónde te gustaría empezar?',human:'Experiencia humana',psychology:'Psicología',philosophy:'Filosofía',spirituality:'Espiritualidad',writingsKicker:'IDEAS EN LAS QUE DETENERSE',selectedWritings:'Los escritos.',allWritings:'Todos los escritos',threadsKicker:'UNA OBSERVACIÓN QUE SIGUE CRECIENDO',threadsTitle:'De un instante a una pregunta.',threadsText:'Dos reflexiones conectadas que avanzan por Observar, Cuestionar y Desarrollar.',poetryKicker:'OTRA FORMA DE CONOCER',poetryTitle:'Algunas cosas<br>llegan como <em>poesía.</em>',poetryText:'Un espacio más tranquilo para aquello que se siente antes de comprenderse.',visitPoetry:'Entrar en la colección',poemQuote:'Algunos capítulos son ruidosos.<br>Otros son silenciosos.<br>El silencio no es una pérdida—<br><em>es una transformación.</em>',poemCredit:'DE « UNA ETAPA, NO UN FINAL »',footerLine:'Observa con atención. Cuestiona con honestidad.<br>Comprende antes de concluir.',notion:'Explorar en Notion',backTop:'Volver arriba ↑',read:'Leer el ensayo',readThread:'Seguir la reflexión',thread:'Reflexión',stages:'OBSERVAR · CUESTIONAR · DESARROLLAR',minutes:'min de lectura',close:'Cerrar lectura',sourceNote:'Texto original en inglés. La traducción completa de esta obra está en preparación.',originalPoem:'Poema original en hindi / urdu romanizado.',poemRead:'Leer el poema'}
 };
+
+const labCopy={
+ en:{navagraha:'Navagraha',labSubtitle:'Nine grahas. An inquiry into being human.',labEntries:'THE INVESTIGATIONS',labProgress:'2 of 9 grahas explored',labOriginal:'The LAB introduction and these essays are currently available in English.'},
+ hi:{navagraha:'नवग्रह',labSubtitle:'नौ ग्रह। मनुष्य होने की पड़ताल।',labEntries:'पड़तालें',labProgress:'9 में से 2 ग्रहों की पड़ताल',labOriginal:'LAB का परिचय और ये लेख अभी अंग्रेज़ी में उपलब्ध हैं।'},
+ fr:{navagraha:'Navagraha',labSubtitle:'Neuf grahas. Une exploration de la condition humaine.',labEntries:'LES INVESTIGATIONS',labProgress:'2 grahas explorés sur 9',labOriginal:'La présentation du LAB et ces essais sont actuellement disponibles en anglais.'},
+ es:{navagraha:'Navagraha',labSubtitle:'Nueve grahas. Una exploración de lo humano.',labEntries:'LAS INVESTIGACIONES',labProgress:'2 de 9 grahas explorados',labOriginal:'La introducción del LAB y estos ensayos están disponibles actualmente en inglés.'}
+};
+Object.keys(labCopy).forEach(key=>Object.assign(copy[key],labCopy[key]));
+
 const titles={
 'article-0002':{en:'The God We Construct',hi:'वह ईश्वर जिसे हम गढ़ते हैं',fr:'Le Dieu que nous construisons',es:'El Dios que construimos'},
 'article-0003':{en:'Evidence, Me, or Responsibility',hi:'प्रमाण, मैं, या ज़िम्मेदारी',fr:'La preuve, moi, ou la responsabilité',es:'La evidencia, yo o la responsabilidad'},
@@ -33,7 +42,15 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tr=k=>copy[lang][k]||copy.en[k];
 function estimate(id){return Math.max(1,Math.ceil((window.TASP_CONTENT.en[id]||'').split(/\s+/).length/210))}
+function renderNavagraha(){
+ const lab=window.TASP_NAVAGRAHA;
+ $('#lab3-intro').innerHTML=lab.intro;
+ $('#lab-language-note').hidden=lang==='en';
+ $('#lab-language-note').textContent=tr('labOriginal');
+ $('#lab3-grid').innerHTML=Object.entries(lab.entries).map(([id,item],i)=>`<article class="lab-card"><div class="article-meta"><span>LAB 3 · ${item.minutes} ${esc(tr('minutes'))}</span><span class="number">0${i+1}</span></div><h3 lang="en">${esc(item.title)}</h3><p lang="en">${esc(item.description)}</p><button class="text-link" data-read="${id}" aria-label="${esc(tr('read')+': '+item.title)}">${esc(tr('read'))} <span aria-hidden="true">↗</span></button></article>`).join('');
+}
 function cards(){
+ renderNavagraha();
  $('#article-grid').innerHTML=articles.filter(a=>!subject||a.tags.includes(subject)).map(a=>{let heading=`<h3>${esc(titles[a.id][lang])}</h3>`,desc=`<p>${esc(descriptions[a.id][lang])}</p>`,link=`<button class="card-link" data-read="${a.id}" aria-label="${esc(tr('read')+': '+titles[a.id][lang])}">${esc(tr('read'))}</button>`;return `<article class="article-card ${a.style} reveal"><div class="article-meta"><span>${esc(tr(a.subject))} · ${estimate(a.id)} ${esc(tr('minutes'))}</span><span class="number">${a.id.slice(-4)}</span></div>${a.style==='featured'?'<div class="feature-orbit" aria-hidden="true"></div><div class="article-copy">'+heading+desc+link+'</div>':a.style==='wide'?heading+'<div class="wide-bottom">'+desc+link+'</div>':heading+desc+link}</article>`}).join('');
  $('#thread-grid').innerHTML=['thread-0001','thread-0002'].map(id=>`<article class="thread-card"><div class="article-meta"><span>${esc(tr('thread'))}</span><span class="number">${id.slice(-4)}</span></div><h3>${esc(titles[id][lang])}</h3><p>${esc(descriptions[id][lang])}</p><span class="stages">${esc(tr('stages'))}</span><button data-read="${id}" aria-label="${esc(tr('readThread')+': '+titles[id][lang])}"><span class="sr-only">${esc(tr('readThread'))}</span></button></article>`).join('');
  $('#reset-filter').hidden=!subject;$('#filter-status').textContent=subject?tr(subject):'';
@@ -46,6 +63,13 @@ function format(text,poem=false){
  return safe.split(/\n\s*\n/).map(block=>{if(/^### /.test(block))return '<h2>'+block.replace(/^### /,'')+'</h2>';if(/^## /.test(block))return '<h2>'+block.replace(/^## /,'')+'</h2>';if(block.split('\n').every(l=>l.startsWith('- ')))return '<ul>'+block.split('\n').map(l=>'<li>'+l.slice(2)+'</li>').join('')+'</ul>';return '<p>'+block.replace(/^### (.+)$/gm,'<strong>$1</strong>')+'</p>'}).join('');
 }
 function renderReader(id){
+ const labEntry=window.TASP_NAVAGRAHA.entries[id];
+ if(labEntry){
+  $('#reader-label').textContent='LAB 3 · '+tr('navagraha');
+  $('#reader-body').innerHTML=`<h1 id="reader-title" lang="en">${esc(labEntry.title)}</h1>${lang!=='en'?'<p class="reader-note">'+esc(tr('labOriginal'))+'</p>':''}<div class="lab-reading" lang="en">${labEntry.html}</div>`;
+  return;
+ }
+
  if(id==='poetry'){$('#reader-label').textContent=tr('poetry');$('#reader-body').innerHTML=`<h1 id="reader-title">${esc(tr('poetry'))}</h1>`+['poem-phase','poem-haqeeqat'].map(key=>`<div class="collection-item"><button data-read="${key}">${esc(titles[key][lang])} ↗</button><p>${esc(tr('poemRead'))}</p></div>`).join('');return;}
  const translated=window.TASP_CONTENT[lang]?.[id];let text=translated||window.TASP_CONTENT.en[id]||'';
  $('#reader-label').textContent=id==='overview'?tr('about'):id.startsWith('poem')?tr('poetry'):tr('writings');
@@ -54,9 +78,19 @@ function renderReader(id){
  if(lang==='en'||!translated){const title=titles[id].en; text=text.replace(new RegExp('^'+title.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[\\s–—-]*'), '');}
  $('#reader-body').innerHTML=`<h1 id="reader-title">${esc(titles[id][lang])}</h1>${note?'<p class="reader-note">'+esc(note)+'</p>':''}<div lang="${translated?lang:'en'}">${format(text,isPoem)}</div>`;
 }
-function openReader(id){opened=id;renderReader(id);if(!$('#reader').open)$('#reader').showModal();document.body.classList.add('reading');$('#reader').scrollTop=0;}
+function openReader(id){if(!titles[id]&&id!=='poetry'&&!window.TASP_NAVAGRAHA.entries[id])return;if(window.TASP_NAVAGRAHA.entries[id]&&location.hash!=='#read/'+id)history.pushState(null,'','#read/'+id);opened=id;renderReader(id);if(!$('#reader').open)$('#reader').showModal();document.body.classList.add('reading');$('#reader').scrollTop=0;}
 function closeReader(){$('#reader').close();document.body.classList.remove('reading');opened=null;}
 document.addEventListener('click',e=>{const read=e.target.closest('[data-read]');if(read)openReader(read.dataset.read);const filter=e.target.closest('[data-subject]');if(filter){subject=filter.dataset.subject;cards();$('#writings').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}});
-$('#language').addEventListener('change',e=>setLanguage(e.target.value));$('#reset-filter').addEventListener('click',()=>{subject=null;cards()});$('#open-poetry').addEventListener('click',()=>openReader('poetry'));$('#close-reader').addEventListener('click',closeReader);$('#reader-home').addEventListener('click',closeReader);$('#reader').addEventListener('close',()=>{document.body.classList.remove('reading');opened=null});
+$('#language').addEventListener('change',e=>setLanguage(e.target.value));$('#reset-filter').addEventListener('click',()=>{subject=null;cards()});$('#open-poetry').addEventListener('click',()=>openReader('poetry'));$('#close-reader').addEventListener('click',closeReader);$('#reader-home').addEventListener('click',closeReader);$('#reader').addEventListener('close',()=>{document.body.classList.remove('reading');opened=null;if(location.hash.startsWith('#read/navagraha-'))history.replaceState(null,'','#lab3')});
 const navLinks=[...document.querySelectorAll('.site-header nav a')];navLinks.forEach(a=>a.addEventListener('click',()=>{navLinks.forEach(l=>l.classList.toggle('active',a===l))}));
 setLanguage('en');
+
+
+function routeNavagraha(){
+ const id=location.hash.slice(6);
+ if(location.hash.startsWith('#read/')&&window.TASP_NAVAGRAHA.entries[id])openReader(id);
+ else if(opened&&window.TASP_NAVAGRAHA.entries[opened])closeReader();
+}
+window.addEventListener('popstate',routeNavagraha);
+window.addEventListener('hashchange',routeNavagraha);
+routeNavagraha();

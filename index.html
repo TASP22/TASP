@@ -17,13 +17,13 @@
   
 <meta name="theme-color" content="#10110f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2310110f'/%3E%3Ccircle cx='32' cy='33' r='19' fill='none' stroke='%23eee9dd'/%3E%3Cpath d='M12 16h40M32 6v52' stroke='%23eee9dd' stroke-width='2'/%3E%3Ccircle cx='32' cy='7' r='3' fill='%23eee9dd'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261005">
 </head>
 <body>
 <a class="skip-link" href="#about">Skip to content</a>
 <header class="site-header">
   <a class="brand" href="#home" aria-label="TASP Home"><img src="assets/tasp-logo.jpg" alt="TASP — Observe, Question, Investigate, Understand" width="76" height="76"></a>
-  <nav aria-label="Main navigation"><a href="#home" data-i18n="home" class="active">Home</a><a href="#about" data-i18n="about">About</a><a href="#writings" data-i18n="writings">Writings</a><a href="#poetry" data-i18n="poetry">Poetry</a></nav>
+  <nav aria-label="Main navigation"><a href="#home" data-i18n="home" class="active">Home</a><a href="#about" data-i18n="about">About</a><a href="#writings" data-i18n="writings">Writings</a><a href="#lab3" data-i18n="navagraha">Navagraha</a><a href="#poetry" data-i18n="poetry">Poetry</a></nav>
   <label class="language-control"><span class="globe" aria-hidden="true">◎</span><span class="sr-only" data-i18n="language">Language</span><select id="language" aria-label="Language"><option value="en">EN</option><option value="hi">हिन्दी</option><option value="fr">FR</option><option value="es">ES</option></select></label>
 </header>
 <main id="home">
@@ -43,9 +43,17 @@
     <div class="threads-heading"><span class="eyebrow" data-i18n="threadsKicker">OBSERVATION, STILL UNFOLDING</span><h3 data-i18n="threadsTitle">From a moment to a question.</h3><p data-i18n="threadsText">Two connected explorations, each moving through Observe, Question, and Develop.</p></div>
     <div id="thread-grid" class="thread-grid"></div>
   </section>
+  <section class="navagraha-section section-shell" id="lab3" aria-labelledby="lab3-title">
+    <div class="lab-heading"><div><span class="eyebrow">LAB 3 · TASP</span><h2 id="lab3-title" data-i18n="navagraha">Navagraha</h2><p class="lab-subtitle" data-i18n="labSubtitle">Nine grahas. An inquiry into being human.</p></div><div class="lab-orbit" aria-hidden="true"><span></span></div></div>
+    <p class="reader-note" id="lab-language-note" hidden></p>
+    <div class="lab-intro" id="lab3-intro" lang="en"></div>
+    <div class="lab-entries-heading"><span class="eyebrow" data-i18n="labEntries">THE INVESTIGATIONS</span><span data-i18n="labProgress">2 of 9 grahas explored</span></div>
+    <div class="lab-grid" id="lab3-grid"></div>
+  </section>
   <section class="poetry-section" id="poetry" aria-labelledby="poetry-title"><div class="section-shell poetry-inner"><div class="poetry-intro"><span class="eyebrow" data-i18n="poetryKicker">A DIFFERENT WAY OF KNOWING</span><h2 id="poetry-title" data-i18n="poetryTitle">Some things<br>arrive as <em>poetry.</em></h2><p data-i18n="poetryText">A quieter space for the things that are felt before they are understood.</p><button class="text-link light" id="open-poetry"><span data-i18n="visitPoetry">Enter the poetry collection</span><span aria-hidden="true">↗</span></button></div><div class="poetry-excerpt"><span class="quote-mark" aria-hidden="true">“</span><blockquote data-i18n="poemQuote">Some chapters are loud.<br>Others are silent.<br>Silence isn’t loss—<br><em>it’s transformation.</em></blockquote><span class="poem-credit" data-i18n="poemCredit">FROM “A PHASE, NOT AN ENDING”</span><div class="poetry-orbit" aria-hidden="true"></div></div></div></section>
 </main>
 <footer class="section-shell"><div class="footer-top"><a class="footer-wordmark" href="#home">TASP</a><p data-i18n="footerLine">Observe carefully. Question honestly.<br>Understand before concluding.</p><div class="contact-links"><a href="mailto:tasp.official22@gmail.com">tasp.official22@gmail.com</a><a href="https://www.linkedin.com/company/145022952/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="notion-link" href="https://pretty-occupation-674.notion.site/TASP-3bfea678d89d808a86a1eeafa273e601?pvs=74" target="_blank" rel="noopener noreferrer"><span data-i18n="notion">Explore on Notion</span> ↗</a></div></div><div class="footer-bottom"><span>TASP By GOD</span><a href="#home" data-i18n="backTop">Back to top ↑</a></div></footer>
 <dialog id="reader" aria-labelledby="reader-title"><div class="reader-top"><a class="reader-brand" href="#home" id="reader-home">TASP</a><span id="reader-label"></span><button id="close-reader" class="close-reader" aria-label="Close reading view">×</button></div><div class="reader-body" id="reader-body"></div></dialog>
-<script src="content.js"></script><script src="app.js"></script>
+<script src="content.js"></script><script src="navagraha.js?v=20261005"></script><script src="app.js?v=20261005"></script>
 </body></html>
+

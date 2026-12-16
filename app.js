@@ -49,8 +49,17 @@ function renderNavagraha(){
  $('#lab-language-note').textContent=tr('labOriginal');
  $('#lab3-grid').innerHTML=Object.entries(lab.entries).map(([id,item],i)=>`<article class="lab-card"><div class="article-meta"><span>LAB 3 · ${item.minutes} ${esc(tr('minutes'))}</span><span class="number">0${i+1}</span></div><h3 lang="en">${esc(item.title)}</h3><p lang="en">${esc(item.description)}</p><button class="text-link" data-read="${id}" aria-label="${esc(tr('read')+': '+item.title)}">${esc(tr('read'))} <span aria-hidden="true">↗</span></button></article>`).join('');
 }
+function renderCodex(){
+ const codex=window.TASP_CODEX;
+ $('#codex-title').textContent=codex.title;
+ $('#codex-kicker').textContent=codex.kicker;
+ $('#codex-protocol').textContent=codex.protocol;
+ $('#codex-introduction').innerHTML=codex.introduction.map(paragraph=>`<p>${esc(paragraph)}</p>`).join('');
+ $('#codex-grid').innerHTML=Object.entries(codex.modules).map(([id,item],i)=>`<article class="lab-card codex-card"><div class="article-meta"><span>CODEX · MODULE 0${i+1}</span><span class="number">0${i+1}</span></div><h4 lang="en">${esc(item.title)}</h4><p lang="en">${esc(item.description)}</p><button class="text-link" data-read="${id}" aria-label="${esc(tr('read')+': '+item.title)}">${esc(tr('read'))} <span aria-hidden="true">↗</span></button></article>`).join('');
+}
 function cards(){
  renderNavagraha();
+ renderCodex();
  $('#article-grid').innerHTML=articles.filter(a=>!subject||a.tags.includes(subject)).map(a=>{let heading=`<h3>${esc(titles[a.id][lang])}</h3>`,desc=`<p>${esc(descriptions[a.id][lang])}</p>`,link=`<button class="card-link" data-read="${a.id}" aria-label="${esc(tr('read')+': '+titles[a.id][lang])}">${esc(tr('read'))}</button>`;return `<article class="article-card ${a.style} reveal"><div class="article-meta"><span>${esc(tr(a.subject))} · ${estimate(a.id)} ${esc(tr('minutes'))}</span><span class="number">${a.id.slice(-4)}</span></div>${a.style==='featured'?'<div class="feature-orbit" aria-hidden="true"></div><div class="article-copy">'+heading+desc+link+'</div>':a.style==='wide'?heading+'<div class="wide-bottom">'+desc+link+'</div>':heading+desc+link}</article>`}).join('');
  $('#thread-grid').innerHTML=['thread-0001','thread-0002'].map(id=>`<article class="thread-card"><div class="article-meta"><span>${esc(tr('thread'))}</span><span class="number">${id.slice(-4)}</span></div><h3>${esc(titles[id][lang])}</h3><p>${esc(descriptions[id][lang])}</p><span class="stages">${esc(tr('stages'))}</span><button data-read="${id}" aria-label="${esc(tr('readThread')+': '+titles[id][lang])}"><span class="sr-only">${esc(tr('readThread'))}</span></button></article>`).join('');
  $('#reset-filter').hidden=!subject;$('#filter-status').textContent=subject?tr(subject):'';
@@ -69,6 +78,12 @@ function renderReader(id){
   $('#reader-body').innerHTML=`<h1 id="reader-title" lang="en">${esc(labEntry.title)}</h1>${lang!=='en'?'<p class="reader-note">'+esc(tr('labOriginal'))+'</p>':''}<div class="lab-reading" lang="en">${labEntry.html}</div>`;
   return;
  }
+ const codexEntry=window.TASP_CODEX.modules[id];
+ if(codexEntry){
+  $('#reader-label').textContent='CODEX';
+  $('#reader-body').innerHTML=`<h1 id="reader-title" lang="en">${esc(codexEntry.title)}</h1>${lang!=='en'?'<p class="reader-note">'+esc(tr('labOriginal'))+'</p>':''}<div class="lab-reading codex-reading" lang="en">${format(codexEntry.content)}</div>`;
+  return;
+ }
 
  if(id==='poetry'){$('#reader-label').textContent=tr('poetry');$('#reader-body').innerHTML=`<h1 id="reader-title">${esc(tr('poetry'))}</h1>`+['poem-phase','poem-haqeeqat'].map(key=>`<div class="collection-item"><button data-read="${key}">${esc(titles[key][lang])} ↗</button><p>${esc(tr('poemRead'))}</p></div>`).join('');return;}
  const translated=window.TASP_CONTENT[lang]?.[id];let text=translated||window.TASP_CONTENT.en[id]||'';
@@ -78,19 +93,22 @@ function renderReader(id){
  if(lang==='en'||!translated){const title=titles[id].en; text=text.replace(new RegExp('^'+title.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[\\s–—-]*'), '');}
  $('#reader-body').innerHTML=`<h1 id="reader-title">${esc(titles[id][lang])}</h1>${note?'<p class="reader-note">'+esc(note)+'</p>':''}<div lang="${translated?lang:'en'}">${format(text,isPoem)}</div>`;
 }
-function openReader(id){if(!titles[id]&&id!=='poetry'&&!window.TASP_NAVAGRAHA.entries[id])return;if(window.TASP_NAVAGRAHA.entries[id]&&location.hash!=='#read/'+id)history.pushState(null,'','#read/'+id);opened=id;renderReader(id);if(!$('#reader').open)$('#reader').showModal();document.body.classList.add('reading');$('#reader').scrollTop=0;}
+function isNavagrahaEntry(id){return Boolean(window.TASP_NAVAGRAHA.entries[id]);}
+function isCodexEntry(id){return Boolean(window.TASP_CODEX.modules[id]);}
+function isReadingEntry(id){return isNavagrahaEntry(id)||isCodexEntry(id);}
+function openReader(id){if(!titles[id]&&id!=='poetry'&&!isReadingEntry(id))return;if(isReadingEntry(id)&&location.hash!=='#read/'+id)history.pushState(null,'','#read/'+id);opened=id;renderReader(id);if(!$('#reader').open)$('#reader').showModal();document.body.classList.add('reading');$('#reader').scrollTop=0;}
 function closeReader(){$('#reader').close();document.body.classList.remove('reading');opened=null;}
 document.addEventListener('click',e=>{const read=e.target.closest('[data-read]');if(read)openReader(read.dataset.read);const filter=e.target.closest('[data-subject]');if(filter){subject=filter.dataset.subject;cards();$('#writings').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}});
-$('#language').addEventListener('change',e=>setLanguage(e.target.value));$('#reset-filter').addEventListener('click',()=>{subject=null;cards()});$('#open-poetry').addEventListener('click',()=>openReader('poetry'));$('#close-reader').addEventListener('click',closeReader);$('#reader-home').addEventListener('click',closeReader);$('#reader').addEventListener('close',()=>{document.body.classList.remove('reading');opened=null;if(location.hash.startsWith('#read/navagraha-'))history.replaceState(null,'','#lab3')});
+$('#language').addEventListener('change',e=>setLanguage(e.target.value));$('#reset-filter').addEventListener('click',()=>{subject=null;cards()});$('#open-poetry').addEventListener('click',()=>openReader('poetry'));$('#close-reader').addEventListener('click',closeReader);$('#reader-home').addEventListener('click',closeReader);$('#reader').addEventListener('close',()=>{if($('#reader').open)return;document.body.classList.remove('reading');opened=null;const id=location.hash.slice(6);if(isNavagrahaEntry(id))history.replaceState(null,'','#lab3');else if(isCodexEntry(id))history.replaceState(null,'','#codex')});
 const navLinks=[...document.querySelectorAll('.site-header nav a')];navLinks.forEach(a=>a.addEventListener('click',()=>{navLinks.forEach(l=>l.classList.toggle('active',a===l))}));
 setLanguage('en');
 
 
-function routeNavagraha(){
+function routeReader(){
  const id=location.hash.slice(6);
- if(location.hash.startsWith('#read/')&&window.TASP_NAVAGRAHA.entries[id])openReader(id);
- else if(opened&&window.TASP_NAVAGRAHA.entries[opened])closeReader();
+ if(location.hash.startsWith('#read/')&&isReadingEntry(id))openReader(id);
+ else if(opened&&isReadingEntry(opened))closeReader();
 }
-window.addEventListener('popstate',routeNavagraha);
-window.addEventListener('hashchange',routeNavagraha);
-routeNavagraha();
+window.addEventListener('popstate',routeReader);
+window.addEventListener('hashchange',routeReader);
+routeReader();

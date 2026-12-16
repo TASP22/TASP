@@ -6,10 +6,10 @@ es:{home:'Inicio',about:'Acerca de',writings:'Escritos',poetry:'Poesía',languag
 };
 
 const labCopy={
- en:{navagraha:'Navagraha',labSubtitle:'Nine grahas. An inquiry into being human.',labEntries:'THE INVESTIGATIONS',labProgress:'2 of 9 grahas explored',labOriginal:'The LAB introduction and these essays are currently available in English.'},
- hi:{navagraha:'नवग्रह',labSubtitle:'नौ ग्रह। मनुष्य होने की पड़ताल।',labEntries:'पड़तालें',labProgress:'9 में से 2 ग्रहों की पड़ताल',labOriginal:'LAB का परिचय और ये लेख अभी अंग्रेज़ी में उपलब्ध हैं।'},
- fr:{navagraha:'Navagraha',labSubtitle:'Neuf grahas. Une exploration de la condition humaine.',labEntries:'LES INVESTIGATIONS',labProgress:'2 grahas explorés sur 9',labOriginal:'La présentation du LAB et ces essais sont actuellement disponibles en anglais.'},
- es:{navagraha:'Navagraha',labSubtitle:'Nueve grahas. Una exploración de lo humano.',labEntries:'LAS INVESTIGACIONES',labProgress:'2 de 9 grahas explorados',labOriginal:'La introducción del LAB y estos ensayos están disponibles actualmente en inglés.'}
+ en:{codex:'Codex',codexTitle:'Reverse Engineering the Self',codexSubtitle:'Code of the Undo. Behavioural & cognitive audit.',codexEntries:'THE AUDIT SEQUENCE',codexProgress:'4 of 4 modules complete',codexOriginal:'The Codex introduction and these modules are currently available in English.',navagraha:'Navagraha',labSubtitle:'Nine grahas. An inquiry into being human.',labEntries:'THE INVESTIGATIONS',labProgress:'2 of 9 grahas explored',labOriginal:'The LAB introduction and these essays are currently available in English.'},
+ hi:{codex:'कोडेक्स',codexTitle:'स्वयं की रिवर्स इंजीनियरिंग',codexSubtitle:'कोड ऑफ़ द अनडू। व्यवहारिक और संज्ञानात्मक पड़ताल।',codexEntries:'पड़ताल क्रम',codexProgress:'4 में से 4 अध्याय पूर्ण',codexOriginal:'कोडेक्स का परिचय और ये अध्याय अभी अंग्रेज़ी में उपलब्ध हैं।',navagraha:'नवग्रह',labSubtitle:'नौ ग्रह। मनुष्य होने की पड़ताल।',labEntries:'पड़तालें',labProgress:'9 में से 2 ग्रहों की पड़ताल',labOriginal:'LAB का परिचय और ये लेख अभी अंग्रेज़ी में उपलब्ध हैं।'},
+ fr:{codex:'Codex',codexTitle:'Rétro-ingénierie de soi',codexSubtitle:'Code of the Undo. Audit comportemental et cognitif.',codexEntries:'LA SÉQUENCE D’AUDIT',codexProgress:'4 modules sur 4 complétés',codexOriginal:'La présentation du Codex et ces modules sont actuellement disponibles en anglais.',navagraha:'Navagraha',labSubtitle:'Neuf grahas. Une exploration de la condition humaine.',labEntries:'LES INVESTIGATIONS',labProgress:'2 grahas explorés sur 9',labOriginal:'La présentation du LAB et ces essais sont actuellement disponibles en anglais.'},
+ es:{codex:'Códice',codexTitle:'Ingeniería inversa del ser',codexSubtitle:'Code of the Undo. Auditoría conductual y cognitiva.',codexEntries:'LA SECUENCIA DE AUDITORÍA',codexProgress:'4 de 4 módulos completos',codexOriginal:'La introducción del Códice y estos módulos están disponibles actualmente en inglés.',navagraha:'Navagraha',labSubtitle:'Nueve grahas. Una exploración de lo humano.',labEntries:'LAS INVESTIGACIONES',labProgress:'2 de 9 grahas explorados',labOriginal:'La introducción del LAB y estos ensayos están disponibles actualmente en inglés.'}
 };
 Object.keys(labCopy).forEach(key=>Object.assign(copy[key],labCopy[key]));
 
@@ -42,6 +42,13 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tr=k=>copy[lang][k]||copy.en[k];
 function estimate(id){return Math.max(1,Math.ceil((window.TASP_CONTENT.en[id]||'').split(/\s+/).length/210))}
+function renderCodex(){
+ const codex=window.TASP_CODEX;
+ $('#codex-intro').innerHTML=codex.intro;
+ $('#codex-language-note').hidden=lang==='en';
+ $('#codex-language-note').textContent=tr('codexOriginal');
+ $('#codex-grid').innerHTML=Object.entries(codex.entries).map(([id,item],i)=>`<article class="lab-card"><div class="article-meta"><span>CODEX · ${item.minutes} ${esc(tr('minutes'))}</span><span class="number">0${i+1}</span></div><h3 lang="en">${esc(item.title)}</h3><p lang="en">${esc(item.description)}</p><button class="text-link" data-read="${id}" aria-label="${esc(tr('read')+': '+item.title)}">${esc(tr('read'))} <span aria-hidden="true">↗</span></button></article>`).join('');
+}
 function renderNavagraha(){
  const lab=window.TASP_NAVAGRAHA;
  $('#lab3-intro').innerHTML=lab.intro;
@@ -50,6 +57,7 @@ function renderNavagraha(){
  $('#lab3-grid').innerHTML=Object.entries(lab.entries).map(([id,item],i)=>`<article class="lab-card"><div class="article-meta"><span>LAB 3 · ${item.minutes} ${esc(tr('minutes'))}</span><span class="number">0${i+1}</span></div><h3 lang="en">${esc(item.title)}</h3><p lang="en">${esc(item.description)}</p><button class="text-link" data-read="${id}" aria-label="${esc(tr('read')+': '+item.title)}">${esc(tr('read'))} <span aria-hidden="true">↗</span></button></article>`).join('');
 }
 function cards(){
+ renderCodex();
  renderNavagraha();
  $('#article-grid').innerHTML=articles.filter(a=>!subject||a.tags.includes(subject)).map(a=>{let heading=`<h3>${esc(titles[a.id][lang])}</h3>`,desc=`<p>${esc(descriptions[a.id][lang])}</p>`,link=`<button class="card-link" data-read="${a.id}" aria-label="${esc(tr('read')+': '+titles[a.id][lang])}">${esc(tr('read'))}</button>`;return `<article class="article-card ${a.style} reveal"><div class="article-meta"><span>${esc(tr(a.subject))} · ${estimate(a.id)} ${esc(tr('minutes'))}</span><span class="number">${a.id.slice(-4)}</span></div>${a.style==='featured'?'<div class="feature-orbit" aria-hidden="true"></div><div class="article-copy">'+heading+desc+link+'</div>':a.style==='wide'?heading+'<div class="wide-bottom">'+desc+link+'</div>':heading+desc+link}</article>`}).join('');
  $('#thread-grid').innerHTML=['thread-0001','thread-0002'].map(id=>`<article class="thread-card"><div class="article-meta"><span>${esc(tr('thread'))}</span><span class="number">${id.slice(-4)}</span></div><h3>${esc(titles[id][lang])}</h3><p>${esc(descriptions[id][lang])}</p><span class="stages">${esc(tr('stages'))}</span><button data-read="${id}" aria-label="${esc(tr('readThread')+': '+titles[id][lang])}"><span class="sr-only">${esc(tr('readThread'))}</span></button></article>`).join('');
@@ -63,6 +71,12 @@ function format(text,poem=false){
  return safe.split(/\n\s*\n/).map(block=>{if(/^### /.test(block))return '<h2>'+block.replace(/^### /,'')+'</h2>';if(/^## /.test(block))return '<h2>'+block.replace(/^## /,'')+'</h2>';if(block.split('\n').every(l=>l.startsWith('- ')))return '<ul>'+block.split('\n').map(l=>'<li>'+l.slice(2)+'</li>').join('')+'</ul>';return '<p>'+block.replace(/^### (.+)$/gm,'<strong>$1</strong>')+'</p>'}).join('');
 }
 function renderReader(id){
+ const codexEntry=window.TASP_CODEX?.entries[id];
+ if(codexEntry){
+  $('#reader-label').textContent='CODEX · '+tr('codex');
+  $('#reader-body').innerHTML=`<h1 id="reader-title" lang="en">${esc(codexEntry.title)}</h1>${lang!=='en'?'<p class="reader-note">'+esc(tr('codexOriginal'))+'</p>':''}<div class="lab-reading" lang="en">${codexEntry.html}</div>`;
+  return;
+ }
  const labEntry=window.TASP_NAVAGRAHA.entries[id];
  if(labEntry){
   $('#reader-label').textContent='LAB 3 · '+tr('navagraha');
@@ -78,19 +92,19 @@ function renderReader(id){
  if(lang==='en'||!translated){const title=titles[id].en; text=text.replace(new RegExp('^'+title.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[\\s–—-]*'), '');}
  $('#reader-body').innerHTML=`<h1 id="reader-title">${esc(titles[id][lang])}</h1>${note?'<p class="reader-note">'+esc(note)+'</p>':''}<div lang="${translated?lang:'en'}">${format(text,isPoem)}</div>`;
 }
-function openReader(id){if(!titles[id]&&id!=='poetry'&&!window.TASP_NAVAGRAHA.entries[id])return;if(window.TASP_NAVAGRAHA.entries[id]&&location.hash!=='#read/'+id)history.pushState(null,'','#read/'+id);opened=id;renderReader(id);if(!$('#reader').open)$('#reader').showModal();document.body.classList.add('reading');$('#reader').scrollTop=0;}
+function openReader(id){if(!titles[id]&&id!=='poetry'&&!window.TASP_NAVAGRAHA.entries[id]&&!window.TASP_CODEX?.entries[id])return;if((window.TASP_NAVAGRAHA.entries[id]||window.TASP_CODEX?.entries[id])&&location.hash!=='#read/'+id)history.pushState(null,'','#read/'+id);opened=id;renderReader(id);if(!$('#reader').open)$('#reader').showModal();document.body.classList.add('reading');$('#reader').scrollTop=0;}
 function closeReader(){$('#reader').close();document.body.classList.remove('reading');opened=null;}
 document.addEventListener('click',e=>{const read=e.target.closest('[data-read]');if(read)openReader(read.dataset.read);const filter=e.target.closest('[data-subject]');if(filter){subject=filter.dataset.subject;cards();$('#writings').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}});
-$('#language').addEventListener('change',e=>setLanguage(e.target.value));$('#reset-filter').addEventListener('click',()=>{subject=null;cards()});$('#open-poetry').addEventListener('click',()=>openReader('poetry'));$('#close-reader').addEventListener('click',closeReader);$('#reader-home').addEventListener('click',closeReader);$('#reader').addEventListener('close',()=>{document.body.classList.remove('reading');opened=null;if(location.hash.startsWith('#read/navagraha-'))history.replaceState(null,'','#lab3')});
+$('#language').addEventListener('change',e=>setLanguage(e.target.value));$('#reset-filter').addEventListener('click',()=>{subject=null;cards()});$('#open-poetry').addEventListener('click',()=>openReader('poetry'));$('#close-reader').addEventListener('click',closeReader);$('#reader-home').addEventListener('click',closeReader);$('#reader').addEventListener('close',()=>{document.body.classList.remove('reading');opened=null;if(location.hash.startsWith('#read/navagraha-'))history.replaceState(null,'','#lab3');if(location.hash.startsWith('#read/codex-'))history.replaceState(null,'','#codex')});
 const navLinks=[...document.querySelectorAll('.site-header nav a')];navLinks.forEach(a=>a.addEventListener('click',()=>{navLinks.forEach(l=>l.classList.toggle('active',a===l))}));
 setLanguage('en');
 
 
-function routeNavagraha(){
+function routeDeepLinks(){
  const id=location.hash.slice(6);
- if(location.hash.startsWith('#read/')&&window.TASP_NAVAGRAHA.entries[id])openReader(id);
- else if(opened&&window.TASP_NAVAGRAHA.entries[opened])closeReader();
+ if(location.hash.startsWith('#read/')&&(window.TASP_NAVAGRAHA.entries[id]||window.TASP_CODEX?.entries[id]))openReader(id);
+ else if(opened&&(window.TASP_NAVAGRAHA.entries[opened]||window.TASP_CODEX?.entries[opened]))closeReader();
 }
-window.addEventListener('popstate',routeNavagraha);
-window.addEventListener('hashchange',routeNavagraha);
-routeNavagraha();
+window.addEventListener('popstate',routeDeepLinks);
+window.addEventListener('hashchange',routeDeepLinks);
+routeDeepLinks();
